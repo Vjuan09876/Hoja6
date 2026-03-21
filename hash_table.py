@@ -32,7 +32,7 @@ class HashTable:
 
     DEFAULT_CAPACITY = 10007  # A prime number — why prime? See GUIDE.md
 
-    def __init__(self, capacity=None):
+    def _init_(self, capacity=None):
         self._capacity = capacity or self.DEFAULT_CAPACITY
         self._buckets = [[] for _ in range(self._capacity)]
         self._size = 0
@@ -245,9 +245,8 @@ class HashTable:
         new_capacity = self._next_prime(self._capacity*2)
         old_buckets = self._buckets
         self._size = 0
-        self._buckets = [[] for _ in range(new_capacity)]
-        self._capacity = new_capacity
-
+        self._buckets = [[] for _ in range(self._capacity)]
+            
         for bucket in old_buckets:
             for key, value in bucket:
                 self.insert(key, value)
